@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import re
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -57,6 +58,24 @@ def _applied_at(c: Candidate) -> Optional[dt.datetime]:
     return store.aware(c.first_seen_at or c.created_at)
 
 
+# The scorecard ratings (0 to 3) are not columns: the scoring writes them into
+# the reasoning, as "Ownership (2): ...", "Ownership 2: ..." or, on imported
+# rows, "Ownership 2/3 · ...". The inbox shows them as cells on the row, so
+# what speaks for a person and what against reads without opening anyone.
+_RATING_RE = re.compile(
+    r"\b(ownership|impact|depth)\b\s*\(?\s*([0-3])\s*(?:/\s*3)?\s*\)?(?=\s*(?:[:·,;]|$))",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def _signals(reasoning: Optional[str]) -> Optional[dict]:
+    """{"ownership": 2, "impact": 1, "depth": 2}; None when the text names none."""
+    found: dict = {}
+    for name, rating in _RATING_RE.findall(reasoning or ""):
+        found.setdefault(name.lower(), int(rating))
+    return found or None
+
+
 def _row(c: Candidate, now: dt.datetime) -> dict:
     applied = _applied_at(c)
     return {
@@ -84,6 +103,7 @@ def _row(c: Candidate, now: dt.datetime) -> dict:
         "company_tier": c.company_tier,
         "education_tier": c.education_tier,
         "fit_areas": c.fit_areas or [],
+        "signals": _signals(c.reasoning),
     }
 
 

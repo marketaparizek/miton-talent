@@ -167,3 +167,29 @@ def test_an_applicant_token_cannot_open_a_session(client):
     for purpose in ("applicants-read", "applicants-write"):
         r = client.get(f"/auth/callback?token={_token(purpose)}", follow_redirects=False)
         assert "alister.example.test" in r.headers.get("location", "")
+
+
+@pytest.mark.parametrize("reasoning, expected", [
+    ("Snapshot.\n\nOwnership (3): led it.\nImpact (1): no numbers.\nDepth (2): mid.",
+     {"ownership": 3, "impact": 1, "depth": 2}),
+    ("Mix.\n\nOwnership 2: sám.\nImpact 2: bez čísel.\nDepth 2: specialist.\nCompany tier T2: RSJ.",
+     {"ownership": 2, "impact": 2, "depth": 2}),
+    ("Score 63 · Company T2 · Education T2 · Ownership 2/3 · Impact 2/3 · Depth 0/3 · K rozhodnutí\nText.",
+     {"ownership": 2, "impact": 2, "depth": 0}),
+    ("Real ownership 3 years ago, impact 2 teams felt.", None),   # prose, not a rating
+    (None, None),
+])
+def test_the_scorecard_ratings_are_read_from_the_reasoning(reasoning, expected):
+    from talent.applicants import _signals
+    assert _signals(reasoning) == expected
+
+
+def test_the_inbox_row_carries_the_scorecard(client):
+    with db.session() as s:
+        eva = s.query(Candidate).filter_by(uid="new1").one()
+        eva.reasoning = "Krátce.\nOwnership (1): málo.\nImpact (0): nic.\nDepth (2): ok."
+        eva.education_tier = "T2"
+    items = client.get("/api/applicants", headers=_h(_token())).json()["items"]
+    assert items[0]["signals"] == {"ownership": 1, "impact": 0, "depth": 2}
+    assert items[0]["education_tier"] == "T2"
+    assert items[1]["signals"] is None

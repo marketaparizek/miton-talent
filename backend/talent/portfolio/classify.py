@@ -44,9 +44,11 @@ _RULES: list[tuple[str, str]] = [
     # finance, and warehouse safety, goods inspection and process roles are
     # operations. The technical count is what sourcing reads, so a false
     # technical role costs more than a missed one.
-    ("Finance & Legal", r"\b(finance|financn|fp&a|planning & analysis|accounting|ucetn|controlling)"),
-    ("Ops & Logistics", r"\b(ehs|bozp|health (and|&) safety|inspektor|inspector|quality (control|selector)|qualitat|kvalit|process (engineer|manager))"),
-    ("Data & Analytics", r"\b(data (scientist|engineer|analyst|analytics)|analytics engineer|bi |business intelligence|datov|analytik|analyst)"),
+    # "vyuctovan" (billing, settlement) is here because such ads like to end
+    # with "... pomoci automatizace a AI", which the engineering rule would take.
+    ("Finance & Legal", r"\b(finance|financn|fp&a|planning & analysis|accounting|ucetn|controlling|vyuctovan)"),
+    ("Ops & Logistics", r"\b(ehs|bozp|health (and|&) safety|inspektor|inspector|quality (control|selector|director)|qualitat|kvalit|process (engineer|manager)|staplerfahrer|forklift)"),
+    ("Data & Analytics", r"\b(data (scientist|engineer|analyst|analytics)|analytics engineer|bi |business intelligence|datov|analytik|analyst|applied scien)"),
     ("Product & Design", r"\b(product (manager|owner|designer|lead|director)|produktov|ux|ui|graphic|designer|design lead|brand designer)"),
     ("Engineering & AI", r"\b(engineer|developer|programator|vyvojar|devops|sre|qa|tester|architect|cto|machine learning|ml |ai |research scientist|quant|infrastructure|security|backend|frontend|fullstack|full.stack|mobile|ios|android|robot|it specialist|sysadmin|administrator systemu|technical (lead|domain))"),
     ("Ops & Logistics", r"\b(operations|operacn|logistic|supply chain|warehouse|sklad|fulfillment|crossdock|last mile|area manager|shift|smenov|courier|kuryr|dispatcher|procurement|technik|driver|ridic|expedice|provoz)"),
@@ -56,6 +58,12 @@ _RULES: list[tuple[str, str]] = [
     ("People & Support", r"\b(hr |hr$|human resources|people|recruit|talent|nabor|personalist|office manager|assistant|asistent|support|customer (care|service|support)|zakaznick|helpdesk|training|trainer|skolitel|community|administrat)"),
 ]
 _COMPILED = [(fn, re.compile(pattern, re.IGNORECASE)) for fn, pattern in _RULES]
+
+# "QA" is software testing in an engineering team and goods quality in a
+# warehouse. The title cannot tell them apart, the team can: a QA role whose
+# team is operations, supply chain or a warehouse is operations.
+_QA_TITLE = re.compile(r"\b(qa|quality)\b", re.IGNORECASE)
+_OPS_TEAM = re.compile(r"\b(operations|supply chain|warehouse|sklad|logisti|fulfil+ment)", re.IGNORECASE)
 
 # Location text -> country. Checked in order; the first hit wins.
 _COUNTRY_RULES: list[tuple[str, str]] = [
@@ -96,6 +104,8 @@ def country_of(location: str | None, *, fallback: str | None = None) -> str:
 
 def function_by_rules(title: str, team: str | None = None) -> str | None:
     """The bucket the keywords give, or None when nothing matches."""
+    if _QA_TITLE.search(title or "") and _OPS_TEAM.search(strip_diacritics(team or "")):
+        return "Ops & Logistics"
     haystack = strip_diacritics(f"{title or ''} {team or ''}").lower()
     # A padded copy lets the patterns use \b on the first and last word too.
     haystack = f" {haystack} "

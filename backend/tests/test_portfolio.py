@@ -1036,13 +1036,28 @@ def test_classifier_model_call_runs_to_the_end(monkeypatch):
     class _Messages:
         def create(self, **kwargs):
             return types.SimpleNamespace(
-                content=[types.SimpleNamespace(type="text", text='{"Head of Applied Science": "Data & Analytics"}')],
+                content=[types.SimpleNamespace(type="text", text='{"Founding Storyteller": "Marketing & Commercial"}')],
                 usage=types.SimpleNamespace(input_tokens=1, output_tokens=1,
                                             cache_creation_input_tokens=0, cache_read_input_tokens=0),
             )
 
     monkeypatch.setattr(anthropic, "Anthropic", lambda *a, **k: types.SimpleNamespace(messages=_Messages()))
-    rows = classify.classify_rows([{"title": "Head of Applied Science"}], company="Rohlik", use_model=True)
-    assert rows[0]["fn"] == "Data & Analytics"
+    rows = classify.classify_rows([{"title": "Founding Storyteller"}], company="Boski", use_model=True)
+    assert rows[0]["fn"] == "Marketing & Commercial"
     assert rows[0]["fn_source"] == "llm"
-    assert rows[0]["is_technical"] is True
+    assert rows[0]["is_technical"] is False
+
+
+@pytest.mark.parametrize("title,team,fn", [
+    # QA in a warehouse team is goods quality, QA in an engineering team is software
+    ("Senior QA Specialist", "Operations & Supply Chain", "Ops & Logistics"),
+    ("QA Lead / Kontroler", "Operations & Supply Chain", "Ops & Logistics"),
+    ("QA tester*ka", "QA", "Engineering & AI"),
+    ("QA Engineer", None, "Engineering & AI"),
+    # billing is finance even when the ad ends with "automatizace a AI"
+    ("Team Leader vyúčtování | Posuň s námi agendu dál pomocí automatizace a AI", "Vyúčtování", "Finance & Legal"),
+    ("Head of Applied Science", "IT", "Data & Analytics"),
+    ("Staplerfahrer (m/w/d)", "FC Workers", "Ops & Logistics"),
+])
+def test_the_team_and_the_trade_decide_what_the_title_cannot(title, team, fn):
+    assert classify.function_by_rules(title, team) == fn

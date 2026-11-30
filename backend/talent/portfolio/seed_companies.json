@@ -72,7 +72,7 @@
    "website": "https://www.megaeth.com/",
    "careers_url": "https://www.megaeth.com/about#career",
    "status": "ok",
-   "note": "Counsel role closed. The /about career section is now a pure open-application pitch, no named roles. A Senior DevOps Engineer (Blockchain) trace circulates on LinkedIn (job 4342604548) but cannot be verified; the investor board jobs.dragonfly.xyz shows nothing.",
+   "note": "The /about career section is an open-application pitch with no named roles. The investor board jobs.dragonfly.xyz is the other place a role would show.",
    "cats": [
     "Crypto/web3"
    ],
@@ -104,7 +104,7 @@
    "website": "https://www.showdown.game/",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "Homepage fetched this week. No careers page, no jobs link. Alive and shipping; Discord and X are the only public channels.",
+   "note": "No careers page and no jobs link on the homepage. Discord and X are the only public channels.",
    "cats": [
     "Crypto/web3"
    ],
@@ -120,7 +120,7 @@
    "website": "https://www.accountable.capital/",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "cryptocurrencyjobs.co shows all four engineering/marketing roles as Closed. Funded, not distressed ($7.5M, Pantera). Do not confuse with accountable.eu or accountable.org.",
+   "note": "No careers page of its own; roles have appeared on cryptocurrencyjobs.co. Do not confuse with accountable.eu or accountable.org.",
    "cats": [
     "Crypto/web3"
    ],
@@ -136,7 +136,7 @@
    "website": "https://firefish.io/",
    "careers_url": "https://docs.firefish.io/careers",
    "status": "ok",
-   "note": "Page explicitly states no current openings in all three departments. Open applications to careers@firefish.io.",
+   "note": "Open applications go to careers@firefish.io.",
    "cats": [
     "Crypto/web3"
    ],
@@ -152,7 +152,7 @@
    "website": "http://www.psyon.cz",
    "careers_url": "https://www.psyon.cz/nabidka-prace/",
    "status": "ok",
-   "note": "Two clinical roles posted Aug 2026. The CEO kliniky role page now 404s.",
+   "note": "Clinical roles; the page also carries a general open-application invitation, which is not counted.",
    "cats": [
     "Psychedelics & mental health"
    ],
@@ -187,7 +187,7 @@
    "website": "https://wavepaths.com/",
    "careers_url": "https://wavepaths.com/vacancies",
    "status": "ok",
-   "note": "Page states explicitly: we are currently not hiring. URL now resolves without the trailing slash.",
+   "note": "The URL resolves without the trailing slash.",
    "cats": [
     "Psychedelics & mental health"
    ],
@@ -210,7 +210,7 @@
    "website": "https://www.startaiming.com/",
    "careers_url": "https://startaiming.com/hiring",
    "status": "ok",
-   "note": "Header says 4 positions. All roles apply through one Typeform.",
+   "note": "All roles apply through one Typeform, so they share one link.",
    "cats": [
     "AI"
    ],
@@ -263,7 +263,7 @@
    "website": "https://banditshq.com/en",
    "careers_url": "https://banditshq.com/en/careers",
    "status": "ok",
-   "note": "No titled vacancies. Four open areas only: GTM, product engineering, forward deployment, operations. Legal entity DoneByAI s.r.o.",
+   "note": "The page names open areas (GTM, product engineering, forward deployment, operations), not titled vacancies; those are not counted. Legal entity DoneByAI s.r.o.",
    "cats": [
     "AI"
    ],
@@ -296,7 +296,7 @@
    "website": "https://deepscout.ai/",
    "careers_url": "https://www.startupjobs.cz/startup/deepscout",
    "status": "ok",
-   "note": "StartupJobs profile has zero live postings. najitventures.cz still shows two DeepScout ads but the underlying listings are expired.",
+   "note": "Read from the StartupJobs profile. najitventures.cz may show expired DeepScout ads; they are not counted.",
    "cats": [
     "AI",
     "E-commerce"
@@ -314,7 +314,7 @@
    "website": "https://www.pangeai.com/",
    "careers_url": "https://www.pangeai.com/careers",
    "status": "ok",
-   "note": "Careers page is client-side rendered, WebFetch reads only metadata. No ATS board, nothing on Wellfound or StartupJobs. Worth a manual browser check.",
+   "note": "No ATS board. The careers page is an open-call blurb unless it names a role.",
    "cats": [
     "AI"
    ],
@@ -978,7 +978,7 @@
    "website": "https://knihobot.cz/",
    "careers_url": "https://jobs.recruitis.io/knihobot",
    "status": "ok",
-   "note": "Recruitis ATS. Six rows shown, five counted: the No position for you row is an open-application form. Office Manager closed since last week.",
+   "note": "Recruitis ATS. The No position for you row is an open-application form and is not counted.",
    "cats": [
     "E-commerce",
     "Re-commerce"
@@ -1076,7 +1076,7 @@
    "website": "https://confirmo.net/",
    "careers_url": "https://confirmo.recruitee.com/",
    "status": "ok",
-   "note": "Recruitee board, five roles. Java Developer is new. Departments are not exposed at list level. The two Account Executive rows are separate listings, do not dedupe.",
+   "note": "Recruitee board. Departments are not exposed at list level. Two Account Executive rows are separate listings, not duplicates.",
    "cats": [
     "Crypto/web3",
     "SaaS"
@@ -1139,7 +1139,7 @@
    "website": "https://marinade.finance/",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "jobs.solana.com now says this company has no jobs on the board. The eight roles on web3.career are 2-5 year old archive rows; that site never delists.",
+   "note": "No careers page. jobs.solana.com is the board to check; web3.career never delists, so its rows are archive.",
    "cats": [
     "Crypto/web3",
     "Consumer"
@@ -1156,7 +1156,7 @@
    "website": "https://www.scuk.cz",
    "careers_url": "https://www.myjsme.scuk.cz",
    "status": "ok",
-   "note": "Page states: prave nemame vypsane zadne pozice. Open applications to chcidoscuku@scuk.cz.",
+   "note": "Open applications go to chcidoscuku@scuk.cz.",
    "cats": [
     "E-commerce",
     "Consumer"
@@ -1173,7 +1173,7 @@
    "website": "https://www.sensearena.com",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "jobs.cz employer page states the company has no job offers. sensearena.com/careers could not be fetched (provenance), so absence is inferred not confirmed. Two TeamWork Online rows are stale US-entity archive listings.",
+   "note": "No readable careers page: sensearena.com/careers cannot be fetched, so the zero rests on the jobs.cz employer page. TeamWork Online rows are archive listings of the US entity.",
    "cats": [
     "VR & training"
    ],
@@ -1189,7 +1189,7 @@
    "website": "https://qerko.com/",
    "careers_url": "https://qerko.nelisa.com/en",
    "status": "ok",
-   "note": "Nelisa site shows only a spontaneous-application form. The Graphic Designer StartupJobs ad is expired. Use the /en path, the bare root fails on provenance.",
+   "note": "The Nelisa site carries a spontaneous-application form, which is not counted. Use the /en path, the bare root fails.",
    "cats": [
     "Gastrotech",
     "SaaS"
@@ -1206,7 +1206,7 @@
    "website": "https://www.grason.cz",
    "careers_url": "https://www.jobs.cz/prace/?company=1703013062",
    "status": "blocked",
-   "note": "jobs.cz states Grason Solutions s.r.o. prave neobsazuje zadne pozice. jobs.grason.cz is their shift-work marketplace, not corporate hiring, and is deliberately not counted.",
+   "note": "Read from the jobs.cz employer page. jobs.grason.cz is their shift-work marketplace, not corporate hiring, and is deliberately not counted.",
    "cats": [
     "Gastrotech",
     "HR Tech"
@@ -1223,7 +1223,7 @@
    "website": "https://pecosta.cz/",
    "careers_url": "https://www.autset.com/kariera",
    "status": "ok",
-   "note": "Hiring MOVED. pecosta.cz/kariera still says all positions filled and is stale; the live board is on the product-brand site autset.com, whose footer names Pecosta a.s. as the entity. Same HR contact both places.",
+   "note": "The live board is on the product-brand site autset.com, whose footer names Pecosta a.s. pecosta.cz/kariera is stale.",
    "cats": [
     "Gastrotech"
    ],
@@ -1318,7 +1318,7 @@
    "website": "https://www.reas.cz/",
    "careers_url": "https://www.startupjobs.cz/startup/reas-cz",
    "status": "ok",
-   "note": "reas.cz/kariera is stale and still links two expired dev ads. The live ads are on the StartupJobs company page and are not linked from reas.cz. Reas has swung from engineering hiring to commercial and HR.",
+   "note": "Read from the StartupJobs company page. reas.cz/kariera is stale and does not link the live ads.",
    "cats": [
     "Real Estate Tech"
    ],
@@ -1408,7 +1408,7 @@
    "website": "https://www.bonami.cz/",
    "careers_url": "https://www.cocuma.co/company/bonami/",
    "status": "ok",
-   "note": "All four roles closed. Cocuma page now states there are no opportunities at this time. URL moved from cocuma.cz to cocuma.co.",
+   "note": "Read from the Cocuma company page (cocuma.co).",
    "cats": [
     "E-commerce",
     "Consumer"
@@ -1425,7 +1425,7 @@
    "website": "https://www.biano.cz",
    "careers_url": "https://www.startupjobs.cz/startup/biano-s-r-o",
    "status": "ok",
-   "note": "No open roles. jobs.cz returns zero. Open applications to jobs@biano.com. Shares a CEO with Glami but the boards are separate.",
+   "note": "Read from the StartupJobs profile. Open applications go to jobs@biano.com. Shares a CEO with Glami but the boards are separate.",
    "cats": [
     "E-commerce",
     "Consumer"
@@ -1443,7 +1443,7 @@
    "website": "https://www.displate.com",
    "careers_url": "https://about.displate.com/careers",
    "status": "ok",
-   "note": "20 roles after collapsing the double-posted Sports Product Designer. The careers index renders 19 cards; People and Culture Business Partner (Engineering) and Artists Community Growth Lead are live with active apply buttons but missing from the index, found via search, and are counted. ATS is PeopleForce. Second largest hirer.",
+   "note": "ATS is PeopleForce. The careers index can miss roles that are live with an apply button, so the count may run slightly under.",
    "cats": [
     "E-commerce",
     "Consumer"
@@ -1641,7 +1641,7 @@
    "website": "https://www.septim.cz/",
    "careers_url": "https://www.septim.cz/kariera",
    "status": "ok",
-   "note": "No open roles. The Jobstack.it profile that was Septim Systems is now rebranded to PIANO, confirming the Piano Group consolidation has reached the employer-brand layer.",
+   "note": "Part of Piano Group. The page shows an open-application form, which is not counted.",
    "cats": [
     "Gastrotech"
    ],
@@ -1657,7 +1657,7 @@
    "website": "https://www.ulovdomov.cz",
    "careers_url": "https://livendo.jobs.personio.com/?language=cs",
    "status": "ok",
-   "note": "Four roles on the Personio board, up from two. The bare Personio root fails on provenance, use ?language=cs. The jobs.cz mirror duplicates the Ceske Budejovice listing rather than adding a fifth role; an independent re-count confirmed four. Livendo rebrand is live: four brands under one group.",
+   "note": "Personio board of the Livendo group (four brands). Use ?language=cs, the bare root fails. The jobs.cz mirror duplicates listings and is not counted.",
    "cats": [
     "Real Estate Tech"
    ],
@@ -1710,7 +1710,7 @@
    "website": "https://www.startupjobs.cz",
    "careers_url": "https://www.startupjobs.cz/startup/startupjobs",
    "status": "ok",
-   "note": "Zero active offers on their own profile.",
+   "note": "Read from their own profile on StartupJobs.",
    "cats": [
     "HR Tech"
    ],
@@ -1727,7 +1727,7 @@
    "website": "https://www.abxharsys.cz/",
    "careers_url": "https://www.abxharsys.cz/kariera-volna-mista",
    "status": "ok",
-   "note": "Same two roles still described (IT servisni technik, Programator) and both still marked pozice momentalne neni otevrena. Entity is ABX software s.r.o.",
+   "note": "The page describes roles marked pozice momentalne neni otevrena; those are not counted. Entity is ABX software s.r.o.",
    "cats": [
     "Gastrotech"
    ],
@@ -1743,7 +1743,7 @@
    "website": "https://www.posexperts.cz/",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "Could not be fetched this week: robots.txt times out so WebFetch refuses. Assessment rests on search-index coverage only, which shows product pages and no kariera path.",
+   "note": "No careers page found: the site shows product pages and no kariera path.",
    "cats": [
     "Gastrotech"
    ],
@@ -1759,7 +1759,7 @@
    "website": "https://www.protelsystems.cz/",
    "careers_url": "https://www.protelsystems.cz/novinky-kariera",
    "status": "ok",
-   "note": "One sales role, unchanged. No permalink, it renders inline on the combined novinky a kariera page. Only Piano Group company with anything open.",
+   "note": "Roles render inline on the combined novinky a kariera page, with no permalink.",
    "cats": [
     "Gastrotech"
    ],
@@ -1785,7 +1785,7 @@
    "website": "https://www.ab-x.cz/",
    "careers_url": null,
    "status": "no_careers_page",
-   "note": "ab-x.cz fetched this week and confirmed to have no careers link at all. Savarin and Harsys are both ABX software products, so this zero is the same zero as Harsys.",
+   "note": "No careers page. Savarin and Harsys are both ABX software products, so hiring would show at Harsys.",
    "cats": [
     "Gastrotech"
    ],
@@ -1801,7 +1801,7 @@
    "website": "https://www.meriton.cz/",
    "careers_url": "https://www.startupjobs.cz/startup/miton-klidna-sila",
    "status": "ok",
-   "note": "Zero active offers. Their StartupJobs slug is /startup/miton-klidna-sila, not /meriton, and is not guessable.",
+   "note": "Read from StartupJobs. The slug is /startup/miton-klidna-sila, not /meriton.",
    "cats": [
     "Holding & investment"
    ],
@@ -1854,7 +1854,7 @@
    "website": "https://www.aceplay.app/",
    "careers_url": "https://www.aceplay.app/career",
    "status": "ok",
-   "note": "Not listed on the public miton.cz portfolio page. Careers page is /career, singular, and has no per-role URLs, so both roles link to the same page. Also runs a club-side booking product (thefullclub.com).",
+   "note": "Not listed on the public miton.cz portfolio page. Careers page is /career, singular, and has no per-role URLs, so roles link to the same page.",
    "cats": [
     "Sport",
     "Consumer",

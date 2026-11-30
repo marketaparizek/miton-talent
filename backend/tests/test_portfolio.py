@@ -1058,6 +1058,9 @@ def test_classifier_model_call_runs_to_the_end(monkeypatch):
     ("Team Leader vyúčtování | Posuň s námi agendu dál pomocí automatizace a AI", "Vyúčtování", "Finance & Legal"),
     ("Head of Applied Science", "IT", "Data & Analytics"),
     ("Staplerfahrer (m/w/d)", "FC Workers", "Ops & Logistics"),
+    # print production, not product design
+    ("Production Artist, Limited Editions (Print & Finishes)", None, "Ops & Logistics"),
+    ("Motion Designer", None, "Product & Design"),
 ])
 def test_the_team_and_the_trade_decide_what_the_title_cannot(title, team, fn):
     assert classify.function_by_rules(title, team) == fn

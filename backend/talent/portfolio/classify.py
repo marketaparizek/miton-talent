@@ -42,12 +42,13 @@ _RULES: list[tuple[str, str]] = [
     # Before the technical buckets, because their words ("analyst", "QA",
     # "security", "engineer") also appear in these titles: a finance analyst is
     # finance, and warehouse safety, goods inspection and process roles are
-    # operations. The technical count is what sourcing reads, so a false
+    # operations, and so is print production ("Production Artist" prepares
+    # files for the press, it is not product design). The technical count is what sourcing reads, so a false
     # technical role costs more than a missed one.
     # "vyuctovan" (billing, settlement) is here because such ads like to end
     # with "... pomoci automatizace a AI", which the engineering rule would take.
     ("Finance & Legal", r"\b(finance|financn|fp&a|planning & analysis|accounting|ucetn|controlling|vyuctovan)"),
-    ("Ops & Logistics", r"\b(ehs|bozp|health (and|&) safety|inspektor|inspector|quality (control|selector|director)|qualitat|kvalit|process (engineer|manager)|staplerfahrer|forklift)"),
+    ("Ops & Logistics", r"\b(ehs|bozp|health (and|&) safety|inspektor|inspector|quality (control|selector|director)|qualitat|kvalit|process (engineer|manager)|staplerfahrer|forklift|production artist|prepress|print (operator|production|technician))"),
     ("Data & Analytics", r"\b(data (scientist|engineer|analyst|analytics)|analytics engineer|bi |business intelligence|datov|analytik|analyst|applied scien)"),
     ("Product & Design", r"\b(product (manager|owner|designer|lead|director)|produktov|ux|ui|graphic|designer|design lead|brand designer)"),
     ("Engineering & AI", r"\b(engineer|developer|programator|vyvojar|devops|sre|qa|tester|architect|cto|machine learning|ml |ai |research scientist|quant|infrastructure|security|backend|frontend|fullstack|full.stack|mobile|ios|android|robot|it specialist|sysadmin|administrator systemu|technical (lead|domain))"),

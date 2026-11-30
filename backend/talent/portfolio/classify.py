@@ -17,6 +17,7 @@ import os
 import re
 
 from talent.portfolio.collapse import strip_diacritics
+from talent.usage import log_usage
 
 log = logging.getLogger("miton-talent.portfolio.classify")
 

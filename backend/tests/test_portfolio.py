@@ -904,6 +904,32 @@ def test_a_recent_hand_check_turns_a_blocked_page_into_a_known_zero(session):
     assert "Checked by hand" in entry["note"]
 
 
+def test_a_hand_check_can_carry_the_roles_the_person_saw(session):
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    seen = [{"title": "Compliance Officer (Junior/Medior)", "location": "Praha", "team": "Compliance"},
+            {"title": "Specialista/ka zákaznické podpory", "location": "Zlín"}]
+    comp = company(session, config={"manual_check": {"date": today, "roles": seen}})
+    scrape_into(session, comp, ["Old Role"])
+    _, outcome = scrape_into(session, comp, [], status="blocked")
+    assert outcome == {"status": "manual", "roles": 2, "new": 2, "closed": 1}
+    entry = next(c for c in store.snapshot(session)["companies"] if c["slug"] == "acme")
+    assert entry["verified"] is True
+    assert sorted(r["title"] for r in entry["roles"]) == sorted(r["title"] for r in seen)
+    assert all(r["url"] == comp.careers_url for r in entry["roles"])
+    assert "2 open" in entry["note"]
+    # the same check next week: the same two roles, nothing new, nothing closed
+    _, again = scrape_into(session, comp, [], status="blocked")
+    assert again == {"status": "manual", "roles": 2, "new": 0, "closed": 0}
+
+
+def test_a_hand_check_with_only_a_count_is_not_evidence(session):
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    comp = company(session, config={"manual_check": {"date": today, "roles": 2}})
+    scrape_into(session, comp, ["Old Role"])
+    _, outcome = scrape_into(session, comp, [], status="blocked")
+    assert outcome["status"] == "blocked" and outcome["closed"] == 0
+
+
 def test_an_old_hand_check_does_not_vouch_for_the_page(session):
     old = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=40)).isoformat()
     comp = company(session, config={"manual_check": {"date": old, "roles": 0}})
@@ -996,3 +1022,27 @@ def test_a_provider_dropping_out_mid_run_fails_the_run_but_keeps_true_reads(two_
     assert roles == {"ats-co": ["Backend Engineer", "Data Engineer"], "page-co": ["Designer"]}
     # and the failed run is not a point in the trend
     assert [h["run_id"] for h in snap["history"]][-1] == two_companies
+
+
+def test_classifier_model_call_runs_to_the_end(monkeypatch):
+    """The real ask_model, with only the provider faked: a missing import in it
+    sent every model-sorted title to Other for three weeks (Nov 2026)."""
+    import types
+
+    import anthropic
+
+    from talent.portfolio import classify
+
+    class _Messages:
+        def create(self, **kwargs):
+            return types.SimpleNamespace(
+                content=[types.SimpleNamespace(type="text", text='{"Head of Applied Science": "Data & Analytics"}')],
+                usage=types.SimpleNamespace(input_tokens=1, output_tokens=1,
+                                            cache_creation_input_tokens=0, cache_read_input_tokens=0),
+            )
+
+    monkeypatch.setattr(anthropic, "Anthropic", lambda *a, **k: types.SimpleNamespace(messages=_Messages()))
+    rows = classify.classify_rows([{"title": "Head of Applied Science"}], company="Rohlik", use_model=True)
+    assert rows[0]["fn"] == "Data & Analytics"
+    assert rows[0]["fn_source"] == "llm"
+    assert rows[0]["is_technical"] is True

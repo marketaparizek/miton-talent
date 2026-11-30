@@ -1041,7 +1041,7 @@
    "website": "https://coinmate.io/cs",
    "careers_url": "https://coinmate.io/cz/kariera/",
    "status": "ok",
-   "note": "Java Backend Developer closed. The Koho ted hledame section is now an empty heading, verified twice. All three StartupJobs mirrors expired.",
+   "note": "The page refuses automated reads (403, bot check), so it is checked by hand. On 30 Nov 2026 it listed two roles under Koho teď hledáme.",
    "cats": [
     "Crypto/web3",
     "Consumer"
@@ -1052,8 +1052,19 @@
    "roles": [],
    "config": {
     "manual_check": {
-     "date": "2026-10-26",
-     "roles": 0,
+     "date": "2026-11-30",
+     "roles": [
+      {
+       "title": "Specialista/ka zákaznické podpory",
+       "location": "Zlín",
+       "team": "Zákaznická podpora"
+      },
+      {
+       "title": "Compliance Officer (Junior/Medior)",
+       "location": "Praha",
+       "team": "Compliance"
+      }
+     ],
      "by": "marketa"
     }
    }
@@ -1256,7 +1267,7 @@
    "website": "https://www.boataround.com/",
    "careers_url": "https://www.boataround.com/careers",
    "status": "ok",
-   "note": "profesia.sk now returns zero offers, so last week's mirror is dead. The same role is live on kariera.zoznam.sk, posted 27.07.2026, fed from the Slovak labour office. Workable board and Glassdoor both empty.",
+   "note": "The careers page refuses automated reads (405), so it is checked by hand. On 30 Nov 2026 it listed no specific role, only Send us CV. An Account Manager Spain ad on kariera.zoznam.sk (fed from the Slovak labour office) is not counted.",
    "cats": [
     "Travel",
     "Consumer"
@@ -1274,7 +1285,14 @@
      "fn": "Sales & BD",
      "cc": "SK"
     }
-   ]
+   ],
+   "config": {
+    "manual_check": {
+     "date": "2026-11-30",
+     "roles": 0,
+     "by": "marketa"
+    }
+   }
   },
   {
    "slug": "dokempu",

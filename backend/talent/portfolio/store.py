@@ -30,7 +30,7 @@ log = logging.getLogger("miton-talent.portfolio.store")
 
 # A run read this company's page and may close its roles. "manual" is a page
 # the scraper cannot read but a person checked recently (MANUAL_CHECK_VALID):
-# their "nothing open" is positive evidence, as good as a read.
+# what they saw (nothing open, or these roles) is evidence as good as a read.
 READ_STATUSES = {"ok", "manual"}
 # The count can be trusted: either the page was read, or there is no page to
 # read and the zero is a known zero. Everything else is last week's number.
@@ -41,20 +41,37 @@ VERIFIED_STATUSES = {"ok", "no_careers_page", "manual"}
 MANUAL_CHECK_VALID = dt.timedelta(days=28)
 
 
-def _manual_check(company: PortfolioCompany) -> dt.date | None:
-    """The date of a recent hand check that found nothing open, if any.
+def _manual_check(company: PortfolioCompany) -> tuple[dt.date, list[dict]] | None:
+    """A recent hand check of a page the scraper cannot read: (date, roles seen).
 
-    Set in seed_companies.json: ``"config": {"manual_check": {"date": "2026-10-26",
-    "roles": 0, "by": "marketa"}}``. Only a zero is supported: a person
-    listing roles by hand belongs in a careers page we can read."""
+    Set in seed_companies.json. Nothing open:
+    ``"config": {"manual_check": {"date": "2026-10-26", "roles": 0, "by": "marketa"}}``.
+    Roles open: ``"roles": [{"title": "...", "location": "...", "team": "..."}]``,
+    exactly what the person saw on the page that day. Rows without a URL get the
+    careers page, so the link leads where the role is listed."""
     check = (company.config or {}).get("manual_check") or {}
     try:
         day = dt.date.fromisoformat(check.get("date", ""))
     except ValueError:
         return None
-    if check.get("roles", 0) != 0:
+    if utcnow().date() - day > MANUAL_CHECK_VALID:
         return None
-    return day if utcnow().date() - day <= MANUAL_CHECK_VALID else None
+    seen = check.get("roles", 0)
+    if seen == 0 or seen == []:
+        return day, []
+    if not isinstance(seen, list):
+        return None   # a bare count says how many, not which: not evidence
+    rows = []
+    for item in seen:
+        if not isinstance(item, dict) or not (item.get("title") or "").strip():
+            return None
+        rows.append({
+            "title": item["title"].strip(),
+            "location": item.get("location"),
+            "team": item.get("team"),
+            "url": item.get("url") or company.careers_url,
+        })
+    return day, rows
 
 
 # --- companies ---------------------------------------------------------------
@@ -204,8 +221,10 @@ def record_company_result(
 
     checked = _manual_check(company) if status in {"blocked", "failed"} else None
     if checked:
-        note = f"Checked by hand on {checked.isoformat()}: nothing open"
-        status, rows = "manual", []
+        day, rows = checked
+        seen = f"{len(rows)} open" if rows else "nothing open"
+        note = f"Checked by hand on {day.isoformat()}: {seen}"
+        status = "manual"
 
     if status in READ_STATUSES:
         rows = collapse(rows, aliases)

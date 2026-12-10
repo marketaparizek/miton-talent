@@ -10,7 +10,7 @@ replace, so the import maps one to one.
 
 # Playable job ads (backend/static/*-quest.html). Each game posts its own
 # source to POST /api/game-application; a new game is one line here.
-GAME_SOURCES = ["yasan-game"]
+GAME_SOURCES = ["yasan-game", "anex-careers"]
 
 SOURCES = ["talent_chat", "typeform", "startupjobs", "sourcing", "referral", "alister_search", "newsletter",
            *GAME_SOURCES]

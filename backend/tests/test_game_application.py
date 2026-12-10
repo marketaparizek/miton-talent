@@ -125,3 +125,47 @@ def test_crawlers_can_head_the_page_and_image(client):
     # link-preview crawlers often send HEAD first; a 405 there can kill the preview
     assert client.head("/yasan-quest").status_code == 200
     assert client.head("/yasan-quest/preview.png").status_code == 200
+
+
+# --- the anex.sh careers page --------------------------------------------------
+
+import base64  # noqa: E402
+
+PDF = base64.b64encode(b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n").decode()
+ANEX = {"name": "Jana  Novakova", "email": "jana@example.com", "linkedin": "", "note": "Sold SaaS to agencies.",
+        "role": "anex-founding-gtm", "source": "anex-careers", "consent": True,
+        "cv": {"name": "jana.pdf", "type": "application/pdf", "data": PDF}}
+
+
+def test_careers_page_cv_can_replace_linkedin(client, monkeypatch):
+    sent = {}
+    monkeypatch.setattr(chat, "_send_cv_email",
+                        lambda profile, contact, cv, summary, lang, origin="": sent.update(contact=contact, cv=cv, origin=origin) or True)
+    r = client.post("/api/game-application", json=ANEX)
+    assert r.status_code == 200
+    (name, email, ident, source, stage, applied_for, note, *_), = _rows()
+    assert (name, email, ident, source, stage) == ("Jana Novakova", "jana@example.com", None, "anex-careers", "applied")
+    assert applied_for == ["anex-founding-gtm"] and note == "Sold SaaS to agencies."
+    assert sent["cv"].name == "jana.pdf" and sent["origin"] == "anex-careers, anex-founding-gtm"
+
+
+@pytest.mark.parametrize("patch", [
+    {"cv": None},                                                     # neither LinkedIn nor CV
+    {"cv": {"name": "x.pdf", "type": "application/pdf", "data": base64.b64encode(b"not a pdf").decode()}},
+    {"linkedin": "https://evil.io/in/jana"},                          # a bad LinkedIn is not saved by a CV
+])
+def test_careers_page_rejects(client, patch):
+    r = client.post("/api/game-application", json={**ANEX, **patch})
+    assert r.status_code == 400
+    assert _rows() == []
+
+
+def test_careers_page_and_assets_are_served(client):
+    r = client.get("/anex-founding-gtm")
+    assert r.status_code == 200 and "'/api/game-application'" in r.text and "source: 'anex-careers'" in r.text
+    assert client.head("/anex-founding-gtm").status_code == 200
+    v = client.get("/anex-founding-gtm/assets/match.mp4")
+    assert v.status_code == 200 and v.headers["content-type"] == "video/mp4"
+    assert client.get("/anex-founding-gtm/assets/..%2Fapp.py").status_code == 404
+    assert client.get("/anex-founding-gtm/assets/nope.mp4").status_code == 404
+    assert "anex-careers" in __import__("talent.applicants", fromlist=["x"]).INBOUND_SOURCES

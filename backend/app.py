@@ -109,7 +109,7 @@ GAME_RATE_WINDOW = int(os.environ.get("GAME_RATE_WINDOW", "600"))
 # Traffic), which runs on the same server. On the box this is
 # http://127.0.0.1:8001/api/v1/pageviews; empty turns the forwarding off.
 ALISTER_PAGEVIEW_URL = os.environ.get("ALISTER_PAGEVIEW_URL", "").strip()
-TRACKED_PAGES = {"/yasan-quest"}
+TRACKED_PAGES = {"/yasan-quest", "/anex-founding-gtm"}
 
 
 def _client_ip(request: Request) -> str:
@@ -452,6 +452,11 @@ class GameApplicationIn(BaseModel):
     role: str = Field("", max_length=100)
     source: str = Field("", max_length=32)
     consent: bool = False
+    # The careers pages (static/anex-founding-gtm.html) also send these. A CV
+    # can stand in for LinkedIn; it goes out with the notification and is not stored.
+    name: str = Field("", max_length=200)
+    note: str = Field("", max_length=2000)
+    cv: Optional[CVIn] = None
 
 
 class PageViewIn(BaseModel):
@@ -710,6 +715,30 @@ def yasan_quest_preview():
     if os.path.exists(page):
         return FileResponse(page, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
     raise HTTPException(status_code=404)
+
+
+# The anex.sh careers page for the Founding GTM role. It posts to
+# /api/game-application same-origin; its videos and logo live in
+# static/anex-founding-gtm/ and only files in that folder are served.
+ANEX_GTM_DIR = os.path.join(STATIC_DIR, "anex-founding-gtm")
+_ASSET_TYPES = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".png": "image/png"}
+
+
+@app.api_route("/anex-founding-gtm", methods=["GET", "HEAD"])
+def anex_founding_gtm():
+    page = os.path.join(STATIC_DIR, "anex-founding-gtm.html")
+    if os.path.exists(page):
+        return FileResponse(page, media_type="text/html", headers=_NO_CACHE)
+    raise HTTPException(status_code=404)
+
+
+@app.api_route("/anex-founding-gtm/assets/{name}", methods=["GET", "HEAD"])
+def anex_founding_gtm_asset(name: str):
+    kind = _ASSET_TYPES.get(os.path.splitext(name)[1].lower())
+    if not kind or not os.path.isdir(ANEX_GTM_DIR) or name not in os.listdir(ANEX_GTM_DIR):
+        raise HTTPException(status_code=404)
+    return FileResponse(os.path.join(ANEX_GTM_DIR, name), media_type=kind,
+                        headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/fonts/{name}")
@@ -1502,7 +1531,9 @@ def submit(body: SubmitIn, request: Request, background: BackgroundTasks):
     return {"ok": True, "queued": True, "cv_accepted": bool(filename) if body.cv and body.cv.data else None}
 
 
-# --- Playable job ads ----------------------------------------------------------
+# --- Playable job ads and careers pages ----------------------------------------
+# The careers pages (static/anex-founding-gtm.html) also send a name, a note and
+# a CV, and a CV may replace LinkedIn.
 # static/*-quest.html end with a short form: LinkedIn (required), GitHub and
 # e-mail (optional). The applicant goes the chat's way: a candidate row in stage
 # "applied", in the inbox, and the same e-mail notification. No Notion, no
@@ -1541,14 +1572,15 @@ def _linkedin_url(value: str) -> Optional[str]:
     return v
 
 
-def _deliver_game_application(uid, contact, lang, consent_version, consent_text, source, role):
+def _deliver_game_application(uid, contact, lang, consent_version, consent_text, source, role,
+                              cv=None, cv_name=""):
     """Database first, then the e-mail; same order and fallback as the chat."""
     db_ok = False
     try:
         with tdb.session() as s:
             tstore.create_from_submission(
                 s, uid=uid, profile={}, contact=contact, summary="", consent=True,
-                consent_text=consent_text, consent_version=consent_version, cv_name="",
+                consent_text=consent_text, consent_version=consent_version, cv_name=cv_name,
                 lang=lang, messages=None, source=source, applied_for=[role] if role else [],
             )
         db_ok = True
@@ -1561,7 +1593,7 @@ def _deliver_game_application(uid, contact, lang, consent_version, consent_text,
             "consent": True, "consent_version": consent_version,
         })
     origin = f"{source}, {role}" if role else source
-    email_ok = _send_cv_email({}, contact, None, "", lang, origin=origin)
+    email_ok = _send_cv_email({}, contact, cv, "", lang, origin=origin)
     if not db_ok and not email_ok:
         log.error("game application delivered NOWHERE (database and email failed/off); check submissions.jsonl")
 
@@ -1586,9 +1618,17 @@ def game_application(body: GameApplicationIn, request: Request, background: Back
     role = body.role.strip().lower()
     if role and not _ROLE_RE.match(role):
         raise HTTPException(status_code=400, detail="invalid role")
-    linkedin = _linkedin_url(body.linkedin)
-    if not linkedin:
-        raise HTTPException(status_code=400, detail="linkedin must be a linkedin.com URL")
+    cv, cv_name = None, ""
+    if body.cv and body.cv.data:
+        cv_name, _, _ = _decode_cv(body.cv)
+        if not cv_name:
+            raise HTTPException(status_code=400, detail="cv must be a PDF or DOCX up to 8 MB")
+        cv = body.cv
+    linkedin = None
+    if body.linkedin.strip() or not cv:
+        linkedin = _linkedin_url(body.linkedin)
+        if not linkedin:
+            raise HTTPException(status_code=400, detail="linkedin must be a linkedin.com URL")
     github = None
     if body.github.strip():
         github = _http_url(body.github)
@@ -1600,11 +1640,11 @@ def game_application(body: GameApplicationIn, request: Request, background: Back
 
     lang = "en"
     consent_version, consent_text = tconsent.resolve(tconsent.GAME, lang)
-    contact = {"email": email, "linkedin": linkedin,
-               "note": f"GitHub or project: {github}" if github else ""}
+    note = "\n".join(x for x in (body.note.strip(), f"GitHub or project: {github}" if github else "") if x)
+    contact = {"name": " ".join(body.name.split()), "email": email, "linkedin": linkedin or "", "note": note}
     uid = uuid.uuid4().hex
     background.add_task(_deliver_game_application, uid, contact, lang,
-                        consent_version, consent_text, source, role)
+                        consent_version, consent_text, source, role, cv, cv_name or "")
     return {"ok": True, "queued": True}
 
 

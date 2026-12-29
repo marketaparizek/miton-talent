@@ -249,8 +249,9 @@ PORTFOLIO_CS = (
     "E-commerce: Rohlík, Bonami, Glami, Biano, Displate, Knihobot. "
     "Gastrotech: Qerko, Grason, Septim, Savarin. "
     "Psychedelika a duševní zdraví: Psyon, Wavepaths. "
-    "Cestování: Boataround, Freeway Camper, AmperGuru, DoKempu. "
-    "HR tech: StartupJobs. Real estate tech: UlovDomov, Reas."
+    "Cestování: Boataround, Freeway Camper, Camperguru, DoKempu. "
+    "HR tech: StartupJobs. Real estate tech: UlovDomov, Reas. "
+    "Sport: ACE (aplikace pro padel)."
 )
 PORTFOLIO_EN = (
     "AI and augmented workforce: Equilibre, DeepScout, Pangea AI, Whisper, BANDITS, YASAN, Anex, Boski. "
@@ -258,8 +259,9 @@ PORTFOLIO_EN = (
     "E-commerce: Rohlik, Bonami, Glami, Biano, Displate, Knihobot. "
     "Gastrotech: Qerko, Grason, Septim, Savarin. "
     "Psychedelics and mental health: Psyon, Wavepaths. "
-    "Travel: Boataround, Freeway Camper, AmperGuru, DoKempu. "
-    "HR tech: StartupJobs. Real estate tech: UlovDomov, Reas."
+    "Travel: Boataround, Freeway Camper, Camperguru, DoKempu. "
+    "HR tech: StartupJobs. Real estate tech: UlovDomov, Reas. "
+    "Sport: ACE (padel app)."
 )
 
 SYSTEM = {

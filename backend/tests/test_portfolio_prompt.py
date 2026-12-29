@@ -12,6 +12,6 @@ import app as chat  # noqa: E402
 
 @pytest.mark.parametrize("lang,guard", [("cs", "není úplný"), ("en", "not complete")])
 def test_prompt_knows_hiring_companies_and_admits_the_list_is_partial(lang, guard):
-    for company in ("BANDITS", "YASAN", "Anex", "Boski", "Knihobot"):
+    for company in ("BANDITS", "YASAN", "Anex", "Boski", "Knihobot", "Camperguru", "ACE"):
         assert company in chat.SYSTEM[lang]
     assert guard in chat.SYSTEM[lang]

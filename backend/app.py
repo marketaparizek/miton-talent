@@ -244,18 +244,18 @@ REC_POTENTIAL_MIN = 65   # >= this -> Potential fit
 REC_DECIDE_MIN = 53      # >= this (and < POTENTIAL) -> K rozhodnutí; below -> Weak profile
 
 PORTFOLIO_CS = (
-    "AI a augmentovaná práce: Equilibre, DeepScout, Pangea AI, Whisper, BANDITS. "
+    "AI a augmentovaná práce: Equilibre, DeepScout, Pangea AI, Whisper, BANDITS, YASAN, Anex, Boski. "
     "Krypto a web3: Coinmate, Confirmo, Firefish, Marinade. "
-    "E-commerce: Rohlík, Bonami, Glami, Biano, Displate. "
+    "E-commerce: Rohlík, Bonami, Glami, Biano, Displate, Knihobot. "
     "Gastrotech: Qerko, Grason, Septim, Savarin. "
     "Psychedelika a duševní zdraví: Psyon, Wavepaths. "
     "Cestování: Boataround, Freeway Camper, AmperGuru, DoKempu. "
     "HR tech: StartupJobs. Real estate tech: UlovDomov, Reas."
 )
 PORTFOLIO_EN = (
-    "AI and augmented workforce: Equilibre, DeepScout, Pangea AI, Whisper, BANDITS. "
+    "AI and augmented workforce: Equilibre, DeepScout, Pangea AI, Whisper, BANDITS, YASAN, Anex, Boski. "
     "Crypto and web3: Coinmate, Confirmo, Firefish, Marinade. "
-    "E-commerce: Rohlik, Bonami, Glami, Biano, Displate. "
+    "E-commerce: Rohlik, Bonami, Glami, Biano, Displate, Knihobot. "
     "Gastrotech: Qerko, Grason, Septim, Savarin. "
     "Psychedelics and mental health: Psyon, Wavepaths. "
     "Travel: Boataround, Freeway Camper, AmperGuru, DoKempu. "

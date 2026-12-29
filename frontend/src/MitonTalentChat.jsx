@@ -56,7 +56,7 @@ const T = {
     labels: { area: "Oblast", level: "Úroveň", workMode: "Forma", status: "Stav" },
     placeholder: "Napiš, jakou roli hledáš…",
     contactTitle: "Nech nám na sebe kontakt",
-    name: "Jméno",
+    name: "Jméno a příjmení",
     email: "E-mail",
     linkedin: "LinkedIn",
     notePlaceholder: "Chceš dodat něco dalšího?",
@@ -69,6 +69,7 @@ const T = {
     privacy: "Zásady zpracování.",
     submit: "Odeslat",
     errFields: "Vyplň prosím e-mail a potvrď souhlas.",
+    errEmail: "Zkontroluj prosím e-mail, na tenhle se ti neozveme.",
     errConn: "Spojení se serverem se nepovedlo. Zkus to prosím poslat znovu.",
     thanksTitle: "Díky, máme to!",
     thanks: "Rozhodíme sítě napříč naším portfoliem, jestli je něco, co by ti mohlo sedět, a spojíme se s tebou e-mailem. Kdyby cokoliv, napiš naší kolegyni Markétě Pařízek na marketa.parizek@miton.cz.",
@@ -80,7 +81,7 @@ const T = {
     labels: { area: "Area", level: "Level", workMode: "Work", status: "Status" },
     placeholder: "Tell us what role you're looking for…",
     contactTitle: "Leave us your contact",
-    name: "Name",
+    name: "Full name",
     email: "Email",
     linkedin: "LinkedIn",
     notePlaceholder: "Anything else you'd like to add?",
@@ -92,11 +93,15 @@ const T = {
     privacy: "Privacy notice.",
     submit: "Submit",
     errFields: "Please fill in your email and confirm consent.",
+    errEmail: "Please check your email, we can't reach you at this one.",
     errConn: "Couldn't reach the server. Please send it again.",
     thanksTitle: "Thanks, we've got it!",
     thanks: "We'll cast the net across our portfolio to see if there is something that could fit you, and we'll get in touch by email. If you need anything, write to our colleague Markéta Pařízek at marketa.parizek@miton.cz.",
   },
 };
+
+// Loose on purpose: catches a surname typed into the email field.
+const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;.]{2,}$/;
 
 function asText(v) {
   if (Array.isArray(v)) return v.join(", ");
@@ -288,6 +293,11 @@ export default function MitonTalentChat({
       setError(t.errFields);
       return;
     }
+    const email = contact.email.trim();
+    if (!EMAIL_RE.test(email)) {
+      setError(t.errEmail);
+      return;
+    }
     setError("");
     try {
       await fetch(`${backendUrl}/submit`, {
@@ -297,7 +307,7 @@ export default function MitonTalentChat({
           lang,
           profile,
           summary,
-          contact,
+          contact: { ...contact, email },
           consent,
           consent_id: t.consentId,
           conversation_id: conversationId,
@@ -421,7 +431,7 @@ export default function MitonTalentChat({
                   <div style={S.formCard}>
                     <div style={S.formTitle}>{t.contactTitle}</div>
                     <Field label={t.name} value={contact.name} onChange={(v) => setContact({ ...contact, name: v })} placeholder={t.name} />
-                    <Field label={t.email} value={contact.email} onChange={(v) => setContact({ ...contact, email: v })} placeholder={t.email} />
+                    <Field label={t.email} value={contact.email} onChange={(v) => setContact({ ...contact, email: v })} placeholder={t.email} type="email" />
                     <Field label={t.linkedin} value={contact.linkedin} onChange={(v) => setContact({ ...contact, linkedin: v })} placeholder={t.linkedin} />
                     <Field label={t.notePlaceholder} value={contact.note} onChange={(v) => setContact({ ...contact, note: v })} placeholder={t.notePlaceholder} />
 
@@ -485,9 +495,10 @@ export default function MitonTalentChat({
   );
 }
 
-function Field({ label, value, onChange, placeholder }) {
+function Field({ label, value, onChange, placeholder, type = "text" }) {
   return (
     <input
+      type={type}
       className="mtc-in"
       value={value}
       onChange={(e) => onChange(e.target.value)}
